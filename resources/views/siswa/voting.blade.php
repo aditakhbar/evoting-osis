@@ -57,6 +57,8 @@
         .num-badge { width: 44px; height: 44px; border-radius: 12px; background: #EEF2FF; border: 1.5px solid #C7D2FE; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #2563EB; }
         .check-indicator { width: 22px; height: 22px; border-radius: 50%; background: #2563EB; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.5); transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); }
         .cand-label input:checked + .cand-card .check-indicator { opacity: 1; transform: scale(1); }
+        .cand-photo { width: 100%; height: 280px; border-radius: 12px; object-fit: cover; object-position: top center; border: 1.5px solid #E2E8F0; margin-bottom: 14px; }
+        .cand-photo-placeholder { width: 100%; height: 280px; border-radius: 12px; background: #EEF2FF; border: 1.5px solid #C7D2FE; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
         .cand-name { font-size: 16px; font-weight: 800; color: #1E293B; margin-bottom: 2px; }
         .cand-class { font-size: 12px; color: #94A3B8; font-weight: 600; }
         .info-block { background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 11px 13px; }
@@ -160,10 +162,9 @@
                         </div>
 
                         @if($kandidat->foto)
-                        <img src="{{ asset('storage/' . $kandidat->foto) }}" alt="{{ $kandidat->nama }}"
-                            style="width:100%;height:200px;border-radius:12px;object-fit:cover;border:1.5px solid #E2E8F0;margin-bottom:14px;">
+                        <img src="{{ asset('storage/' . $kandidat->foto) }}" alt="{{ $kandidat->nama }}" class="cand-photo">
                         @else
-                        <div style="width:100%;height:200px;border-radius:12px;background:#EEF2FF;border:1.5px solid #C7D2FE;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+                        <div class="cand-photo-placeholder">
                             <span style="font-size:64px;font-weight:900;color:#2563EB;">{{ strtoupper(substr($kandidat->nama, 0, 1)) }}</span>
                         </div>
                         @endif

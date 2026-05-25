@@ -22,6 +22,8 @@ class SiswaResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama';
 
+        protected static ?string $pluralModelLabel = 'Siswa';
+
     public static function form(Schema $schema): Schema
     {
         return SiswaForm::configure($schema);

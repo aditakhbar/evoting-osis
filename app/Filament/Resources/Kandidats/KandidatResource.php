@@ -22,6 +22,8 @@ class KandidatResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama';
 
+        protected static ?string $pluralModelLabel = 'Kandidat';
+
     public static function form(Schema $schema): Schema
     {
         return KandidatForm::configure($schema);

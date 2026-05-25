@@ -22,6 +22,8 @@ class PemilihanResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'judul';
 
+        protected static ?string $pluralModelLabel = 'pemilihan';
+
     public static function form(Schema $schema): Schema
     {
         return PemilihanForm::configure($schema);
